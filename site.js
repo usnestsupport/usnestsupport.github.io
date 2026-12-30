@@ -42,3 +42,13 @@
     });
   });
 })();
+
+// Copy the support address
+document.querySelectorAll('.copy').forEach(function (button) {
+  button.addEventListener('click', function () {
+    navigator.clipboard.writeText(button.dataset.copy).then(function () {
+      button.textContent = 'Copied';
+      setTimeout(function () { button.textContent = 'Copy address'; }, 2000);
+    }, function () { button.textContent = 'Could not copy'; });
+  });
+});
